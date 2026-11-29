@@ -1,1 +1,90 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10121c"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Campus Kongo – Syllabus Rush</title><link rel="stylesheet" href="style.css"></head><body><div id="app"></div><script src="game.js"></script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")</script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1769e0"><meta name="description" content="Joseph Culte Studio Pro - montage vidéo pour les cultes">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<title>Joseph Culte Studio Pro</title>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="logo">J<span>+</span></div><div><b>JOSEPH CULTE STUDIO</b><small>PROFESSIONAL VIDEO EDITOR</small></div></div>
+ <div class="project-name"><span>PROJET</span><input id="projectName" value="Mon montage de culte" aria-label="Nom du projet"></div>
+ <div class="top-actions"><span id="offlineStatus" class="status">● Local</span><button class="btn ghost" id="saveBtn">Enregistrer</button><button class="btn primary" id="exportTop">Exporter ↗</button></div>
+</header>
+<main class="app">
+ <nav class="modebar"><div class="mode-switch"><button class="mode active" data-mode="manual">✥ Montage manuel</button><button class="mode" data-mode="auto">✦ Montage automatique</button></div><div class="mode-hint" id="modeHint">Contrôle total : place chaque élément où tu le souhaites.</div></nav>
+ <div class="editor">
+  <aside class="media-panel">
+   <div class="panel-tabs"><button class="tab active" data-tab="media">Médias</button><button class="tab" data-tab="text">Texte</button><button class="tab" data-tab="audio">Audio</button></div>
+   <section class="tab-content active" id="tab-media">
+    <div class="panel-title">Bibliothèque du projet <span class="count" id="mediaCount">0</span></div>
+    <div class="import-grid"><button id="importVideo">＋ Vidéos</button><button id="importImage">＋ Images</button><button id="importAudio">♫ Sons</button></div>
+    <input id="videoFiles" type="file" accept="video/*" multiple hidden><input id="imageFiles" type="file" accept="image/*" multiple hidden><input id="audioFiles" type="file" accept="audio/*" multiple hidden>
+    <div id="mediaLibrary" class="library"><div class="empty-library">Importe des vidéos, photos ou musiques pour commencer.</div></div>
+   </section>
+   <section class="tab-content" id="tab-text">
+    <div class="panel-title">Titres & textes</div>
+    <label class="field">Contenu du texte<textarea id="textContent" rows="3">Bienvenue au culte</textarea></label>
+    <label class="field">Style<select id="textStyle"><option value="gold">Or élégant</option><option value="white">Blanc</option><option value="blue">Bleu clair</option></select></label>
+    <label class="field">Taille <input id="textSize" type="range" min="18" max="90" value="48"></label>
+    <button class="btn primary wide" id="addText">＋ Ajouter sur la piste texte</button>
+    <p class="hint">Le texte ajouté devient un élément indépendant que tu peux déplacer sur la timeline.</p>
+   </section>
+   <section class="tab-content" id="tab-audio">
+    <div class="panel-title">Mixage audio</div>
+    <p class="hint">Sélectionne un clip vidéo ou audio dans la timeline pour régler sa piste.</p>
+    <label class="field">Volume du son original <output id="originalValue">100%</output><input id="originalVolume" type="range" min="0" max="150" value="100"></label>
+    <label class="field">Volume musique <output id="musicValue">35%</output><input id="musicVolume" type="range" min="0" max="150" value="35"></label>
+    <label class="check"><input id="muteOriginal" type="checkbox"> Couper le son original</label>
+    <button class="btn soft wide" id="addMusic">＋ Importer une musique</button>
+    <div class="audio-tools"><b>Traitement sonore</b><label class="field">Graves <input id="bass" type="range" min="-12" max="12" value="0"></label><label class="field">Aigus <input id="treble" type="range" min="-12" max="12" value="0"></label><label class="field">Réduction du bruit <select id="noise"><option value="off">Désactivée</option><option value="light">Légère (filtre)</option></select></label></div>
+    <p class="hint">Les curseurs de volume et l'égalisation simple sont appliqués au rendu. La réduction du bruit avancée nécessite un moteur audio spécialisé.</p>
+   </section>
+  </aside>
+  <section class="center">
+   <div class="preview-head"><div><b>LECTEUR DE PRÉVISUALISATION</b><small id="previewStatus">Aucun média sélectionné</small></div><div class="preview-actions"><button class="iconbtn" id="fitBtn" title="Adapter">⛶</button><button class="iconbtn" id="fullscreenBtn" title="Plein écran">⛶</button></div></div>
+   <div class="preview-stage" id="previewStage">
+    <video id="preview" playsinline controls></video><img id="imagePreview" alt="">
+    <div id="previewText" class="preview-text"></div>
+    <div id="emptyPreview"><div class="bigplay">▶</div><b>Ton aperçu apparaîtra ici</b><small>Importe un média ou sélectionne un clip</small></div>
+   </div>
+   <div class="playerbar"><button id="playBtn" class="playbtn">▶</button><span id="currentTime">00:00</span><input id="seek" type="range" min="0" max="100" value="0"><span id="totalTime">00:00</span><span class="player-quality">APERÇU</span></div>
+   <div class="inspector">
+    <div class="inspector-title"><b>Propriétés de l'élément</b><span id="selectedName">Aucun élément</span></div>
+    <div class="inspector-grid">
+     <label>Début (s)<input id="clipStart" type="number" min="0" step=".1" value="0"></label>
+     <label>Fin (s)<input id="clipEnd" type="number" min="0" step=".1" value="0"></label>
+     <label>Vitesse<select id="clipSpeed"><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label>
+     <label>Transition<select id="clipTransition"><option value="none">Aucune</option><option value="fade">Fondu (aperçu / rendu simple)</option></select></label>
+     <label>Opacité <input id="clipOpacity" type="range" min="10" max="100" value="100"></label>
+     <label>Rotation<select id="clipRotation"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
+    </div>
+    <div class="inspector-actions"><button class="btn soft" id="applyProperties">Appliquer les propriétés</button><button class="btn danger-outline" id="deleteSelected">Supprimer l'élément</button></div>
+   </div>
+  </section>
+  <aside class="tools-panel">
+   <div class="panel-title">Outils de montage</div>
+   <div class="tool-group"><b>Édition</b><button class="tool" id="splitBtn">✂ Scinder au curseur</button><button class="tool" id="duplicateBtn">▣ Dupliquer</button><button class="tool" id="deleteBtn">⌫ Supprimer</button></div>
+   <div class="tool-group"><b>Image & vidéo</b><label class="field">Luminosité <output id="brightnessVal">100%</output><input id="brightness" type="range" min="50" max="160" value="100"></label><label class="field">Contraste <output id="contrastVal">100%</output><input id="contrast" type="range" min="50" max="160" value="100"></label><label class="field">Saturation <output id="saturationVal">100%</output><input id="saturation" type="range" min="0" max="200" value="100"></label><button class="btn soft wide" id="applyLook">Appliquer l'image</button></div>
+   <div class="tool-group"><b>Automatisation</b><button class="tool" id="autoArrange">✦ Organiser automatiquement</button><button class="tool" id="addTransition">⇄ Ajouter un fondu</button></div>
+   <div class="tool-note">🔒 Les médias restent sur ton appareil. Aucun envoi vers un serveur.</div>
+  </aside>
+ </div>
+ <section class="timeline">
+  <div class="timeline-toolbar"><div><b>Timeline multipiste</b><small>Glisse les clips pour les déplacer • sélectionne pour modifier</small></div><div class="timeline-controls"><button class="btn tiny" id="zoomOut">−</button><span id="zoomLabel">100%</span><button class="btn tiny" id="zoomIn">＋</button><button class="btn tiny" id="undoBtn">↶ Annuler</button><button class="btn tiny" id="redoBtn">↷ Rétablir</button></div></div>
+  <div class="timeline-scroll" id="timelineScroll"><div class="ruler" id="ruler"><span>00:00</span></div><div class="tracks" id="tracks">
+   <div class="track"><div class="track-label">VIDÉO 1</div><div class="track-lane" data-track="video"></div></div>
+   <div class="track"><div class="track-label">SUPERPOSITION</div><div class="track-lane" data-track="overlay"></div></div>
+   <div class="track"><div class="track-label">TEXTE</div><div class="track-lane" data-track="text"></div></div>
+   <div class="track"><div class="track-label">AUDIO ORIGINAL</div><div class="track-lane" data-track="original"></div></div>
+   <div class="track"><div class="track-label">MUSIQUE</div><div class="track-lane" data-track="music"></div></div>
+  </div><div class="playhead" id="playhead"></div></div>
+  <div class="timeline-foot"><span id="timelineDuration">Durée : 00:00</span><span>JOSEPH CULTE STUDIO PRO</span></div>
+ </section>
+ <section class="export-panel"><div><span class="eyebrow">RENDU FINAL</span><h2>Exporter le projet</h2><p>Rendu local sur ton appareil. Garde cette fenêtre ouverte jusqu'à la fin.</p></div><div class="export-options"><label>Résolution<select id="resolution"><option value="720">HD 720p</option><option value="1080" selected>Full HD 1080p</option></select></label><label>Format<select id="format"><option value="auto">Automatique</option><option value="webm">WebM</option><option value="mp4">MP4 si disponible</option></select></label><button class="btn primary" id="exportBtn">⇩ Lancer l'export</button></div><div class="progress" id="progress" hidden><div><span id="progressBar"></span></div><small id="progressText">Préparation…</small></div><p class="export-note">Note : selon le navigateur, le fichier final peut être en WebM plutôt qu'en MP4. Le rendu actuel prend en charge les clips vidéo, le texte, les réglages d'image simples et le mixage audio de base. Certaines fonctions avancées (4K, stabilisation, suppression IA du bruit, transitions complexes) nécessitent un moteur vidéo natif supplémentaire.</p></section>
+</main>
+<footer>JOSEPH CULTE STUDIO PRO <span>Conçu par Joseph Monsemvula</span></footer>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
