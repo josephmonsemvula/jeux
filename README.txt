@@ -1,32 +1,30 @@
-JOSEPH CULTE STUDIO PRO — VERSION MULTIPISTE
+JOSEPH CULTE STUDIO PRO — VERSION 3
 Conçu par Joseph Monsemvula
 
-LANCEMENT
-1. Décompresse le ZIP dans un dossier.
-2. Ouvre le dossier dans Visual Studio Code.
-3. Pour utiliser l'installation PWA et le mode hors ligne, lance un serveur local :
-   - si Python est installé : ouvre le terminal dans ce dossier puis tape
-     python -m http.server 8000
-   - ouvre ensuite http://localhost:8000
-4. Pour une simple démonstration, tu peux ouvrir index.html directement, mais l'installation et le cache hors ligne nécessitent localhost ou HTTPS.
+UTILISATION SUR PC
+1. Décompresse le ZIP.
+2. Ouvre le dossier dans VS Code.
+3. Dans le terminal, exécute : python -m http.server 8000
+4. Ouvre http://localhost:8000 dans Chrome ou Edge.
 
-FONCTIONS INCLUSES
-- Modes manuel et automatique (organisation initiale modifiable).
-- Bibliothèque vidéo, photo et audio.
-- Timeline à cinq pistes : vidéo, superposition, texte, audio original, musique.
-- Déplacement des clips par glisser-déposer entre les pistes.
-- Découpage par début/fin, scission au curseur, duplication et suppression.
-- Réglages de vitesse, rotation, opacité, luminosité, contraste et saturation.
-- Ajout de titres, réglage de style et taille.
-- Réglages du volume du son original et de la musique.
-- Export local via MediaRecorder, résolution 720p/1080p selon navigateur.
-- Interface responsive ordinateur/téléphone et cache PWA des fichiers de l'application.
+UTILISATION SUR ANDROID
+1. Héberge le dossier sur un site HTTPS (par exemple GitHub Pages).
+2. Ouvre le lien dans Chrome sur le téléphone.
+3. Menu ⋮ > Installer l'application ou Ajouter à l'écran d'accueil.
+4. L'application apparaît avec son logo Joseph Culte Studio.
+Le navigateur mobile ouvrira le sélecteur de fichiers/galerie lorsque tu touches les boutons Vidéos, Photos ou Sons.
 
-LIMITES IMPORTANTES
-Cette version est un éditeur web local avancé, pas encore un clone complet de CapCut.
-Le rendu exporté est basé sur les capacités du navigateur et peut produire du WebM au lieu du MP4.
-Le moteur actuel n'assemble pas encore parfaitement toutes les pistes de superposition (images, transitions avancées et mixage multipiste complexe) dans l'export final. L'interface et les réglages de ces pistes sont disponibles pour préparer le montage.
-Pas de stabilisation professionnelle, IA de suppression du bruit, 4K garantie, keyframes ni bibliothèque d'effets avancés à ce stade.
-Les médias ne sont pas intégrés dans la sauvegarde du projet : réimporte-les pour reprendre un projet après fermeture.
+NOUVEAUTÉS
+- Les boutons d'importation ouvrent directement le sélecteur de galerie/fichiers.
+- Sélection multiple des vidéos, photos et sons.
+- Zone d'ajout par clic ou glisser-déposer.
+- Les médias importés sont stockés localement dans IndexedDB et restaurés à la réouverture, tant que les données du site ne sont pas effacées.
+- Les médias arrivent dans la bibliothèque, pas automatiquement sur la timeline.
+- Bouton « Ajouter à la timeline » ou glisser-déposer vers la piste voulue.
+- Déplacement manuel des éléments entre pistes et sur la timeline.
+- Pistes vidéo, superposition, texte, audio original, musique et effets.
+- Interface responsive ordinateur et téléphone, logo de l'application inclus.
 
-Pour une version de production réellement comparable à CapCut, il faudra emballer l'application dans Tauri/Electron avec FFmpeg local et un moteur audio/vidéo natif.
+À SAVOIR
+Ce paquet est une PWA installable, pas un fichier APK Android natif. Pour générer un APK signé et installable directement, il faudra emballer le projet avec Capacitor ou Android Studio et générer une clé de signature.
+Le moteur d'export web reste limité : il ne réalise pas encore un rendu professionnel complet de toutes les pistes, effets et transitions. Un moteur natif FFmpeg sera nécessaire pour atteindre une parité réelle avec CapCut.
